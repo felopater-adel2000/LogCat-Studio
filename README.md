@@ -22,6 +22,7 @@ Windows x64 builds are in `dist/`. Run `dist/win-unpacked/LogCat Studio.exe` dir
 - Colored methods, status codes, logged timing, full captured URLs and source metadata.
 - URL/method/status search, multiple-method filtering, status families and any exact HTTP status from 100–599.
 - Request/response tabs, collapsible sections, raw/pretty JSON and URL/header/body copying.
+- Drag the divider left to widen Request Details or right to widen the request list. Double-click to restore the default split. With the divider focused, use the arrow keys, Home or End.
 - Pretty formatting preserves numeric token precision, duplicate JSON keys and original string escapes.
 - Explicit unknown, omitted, truncated, incomplete and ambiguous states.
 - Virtualized rows, bounded history, incremental body accounting and acknowledged UI updates.
@@ -63,6 +64,7 @@ $env:NODE_OPTIONS = '--use-system-ca'
 npm test
 npm run typecheck
 npm run build
+node tests/split-view.mjs
 npm run smoke
 npm run benchmark
 npm run pack

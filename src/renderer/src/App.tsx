@@ -3,6 +3,7 @@ import { Activity, ArrowDownToLine, BookOpen, Braces, Cable, Check, ChevronDown,
 import { useLens } from './store';
 import { Inspector } from './Inspector';
 import { RequestList } from './RequestList';
+import { InspectionWorkspace } from './InspectionWorkspace';
 import { FilterControls } from './FilterControls';
 import { defaultFilters, type Device, type Settings } from '../../shared/model';
 export function App() {
@@ -49,7 +50,10 @@ export function App() {
       <div className="capture-strip"><span><span className={`live-dot ${active ? 'live' : demo ? 'demo' : ''}`} />{active ? 'LIVE CAPTURE' : demo ? 'SAMPLE CAPTURE' : state.phase === 'stopped' ? 'CAPTURE STOPPED' : 'READY TO CAPTURE'}</span><span className="capture-strip-description">{demo ? 'Synthetic traffic · explore without a device' : active ? state.serial : total ? 'Starting a new capture replaces this history' : 'Connect a device or emulator to get started'}</span><button className={`follow-button ${follow ? 'enabled' : ''}`} aria-pressed={follow} onClick={() => setFollow(!follow)}><ArrowDownToLine size={13} />Follow latest</button></div>
       <div className="filter-toolbar"><div className="search-field"><Search size={16} /><input ref={search} aria-label="Search requests" placeholder="Search URL, method, or status…" value={filters.search} onChange={e => useLens.getState().setFilters({ search: e.target.value })} /><kbd>Ctrl F</kbd></div><FilterControls /><button className="icon-button" aria-label="Clear captured requests" title="Clear captured requests" disabled={busy || !total} onClick={() => void action(() => window.lens.clear())}><Trash2 size={16} /></button></div>
       <div className="results-heading"><div><span>Requests</span><span className="count">{count}</span>{Object.values(filters).some(Boolean) && <button className="reset-link" onClick={() => navigate({})}>Reset filters</button>}</div><label><Filter size={12} /><select aria-label="Capture quality" value={filters.quality} onChange={e => useLens.getState().setFilters({ quality: e.target.value as typeof filters.quality })}><option value="">All captures</option><option value="incomplete">Incomplete</option><option value="ambiguous">Ambiguous</option><option value="unmatched">Unmatched</option></select></label></div>
-      <div className="inspection-workspace"><RequestList follow={follow} busy={busy} onDemo={() => void action(() => window.lens.demo())} /><Inspector /></div>
+      <InspectionWorkspace>
+        <RequestList follow={follow} busy={busy} onDemo={() => void action(() => window.lens.demo())} />
+        <Inspector />
+      </InspectionWorkspace>
       <footer className="statusbar"><span><Terminal size={12} />{demo ? 'Demo · no device traffic' : active ? 'ADB stream active' : 'ADB stream inactive'}</span><span>{total.toLocaleString()} retained <i />{(state.stats.bytes / 1024 / 1024).toFixed(1)} MB payload <i />{state.stats.evicted} evicted {state.stats.dropped > 0 && <b> · {state.stats.dropped} dropped</b>}{state.stats.truncated > 0 && <b> · {state.stats.truncated} truncated</b>}</span><span className="statusbar-version">LogCat Studio 1.0</span></footer>
     </main>
     <dialog ref={connection} className="connection-dialog"><div className="dialog-title"><div><h2>Connect your device</h2><p>Capture HTTP logs over Android Debug Bridge.</p></div><button className="icon-button" aria-label="Close connection settings" onClick={() => connection.current?.close()}><X size={18} /></button></div>
