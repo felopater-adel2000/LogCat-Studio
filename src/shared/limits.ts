@@ -1,0 +1,1 @@
+export const LIMITS = { transactions: 5000, bytes: 64 * 1024 * 1024, summaryBytes: 8 * 1024 * 1024, body: 256 * 1024, metadata: 32 * 1024, url: 8192, sections: 256, line: 1024 * 1024, batch: 240 * 1024, sectionIdle: 30_000, pendingIdle: 120_000 };

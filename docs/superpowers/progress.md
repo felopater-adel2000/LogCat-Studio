@@ -1,0 +1,25 @@
+# Execution ledger — plan: plans/2026-12-03-http-log-viewer.md
+
+- Design approved; user requests final working product.
+- Ruling: Execute inline without another plan approval — user explicitly requested completion — no additional scope is authorized.
+- Ruling: Work directly in the empty project directory; no Git repository exists — avoid creating an unnecessary parallel checkout — commits are unavailable until Git is initialized.
+- Pre-flight: engine/store feed worker; shared Api feeds preload/renderer; one shared contract is authoritative.
+- Task 1: complete — watched parser cases fail, then pass; engine has bounded store and UTF-8 framing.
+- Task 2: complete initial integration — publisher red→green; 17 tests passed; shared type mismatches corrected and typecheck passed.
+- Task 3: implemented — 20 tests pass, typecheck and production build pass. Electron binary download is required before window smoke.
+- Ruling: Pretty JSON is computed in an isolated renderer Web Worker — avoids holding both raw and formatted payloads across IPC — adds a short-lived worker for the selected body.
+- Task 4: in progress — smoke, dependency advisory check, performance replay, packaging and fresh review.
+- Final review: fresh independent review completed; all six Important findings reproduced and fixed. Requirements represented by the Minor control-gap group were completed as well.
+- Final: fixed numeric precision/duplicate-key corruption — lexical formatter regression RED→GREEN.
+- Final: fixed ambiguity after expiration and failure classification — correlation regressions RED→GREEN.
+- Final: fixed expired-history eviction — retention regression RED→GREEN.
+- Final: fixed multiline rescanning and unchanged truncated-body revisions — regression RED→GREEN and multiline benchmark.
+- Final: fixed startup cancellation — abort regression RED→GREEN; live device cancellation preserved 36 demo rows.
+- Final: fixed lost-ack publisher stall — retry regression RED→GREEN; one outstanding batch remains bounded.
+- Final: fixed real-device timezone prefix and stderr capability probing — regressions RED→GREEN; live device parsed 1,004 records.
+- Final: fixed native clipboard integration — desktop smoke failed then passed; URL and header copying verified.
+- Ruling: Detail assembly ceiling is 4 MiB to cover JSON escaping overhead — body caps remain 256 KiB each — temporary selected-detail allocation can be larger than the original 2 MiB proposal.
+- Ruling: Native stream buffering plus bounded framing replaces a separate raw-input queue; bounded retry/reset replaces snapshot negotiation — fewer duplicate queues and simpler recovery — upstream losses remain unknowable and are documented.
+- Final: runtime coverage of device framing, packaged app and clipboard completed; forced worker-crash cleanup not injected and explicitly listed as unverified in docs/validation.md.
+- Task 4: complete — 33 tests, typecheck, build, source and packaged Electron smoke passed; live ADB lifecycle/framing passed; accelerated benchmark recorded; final dependency audit reports zero vulnerabilities; unsigned NSIS installer produced.
+- Delivery artifacts: dist/HTTP-Lens-Setup-1.0.0.exe and dist/win-unpacked/HTTP Lens.exe. No repository or branch to merge; preserve project and artifacts for the user.

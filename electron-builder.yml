@@ -1,0 +1,17 @@
+# Preserve the Windows installer identity across the product rename.
+appId: dev.httplens.desktop
+productName: LogCat Studio
+directories:
+  output: dist
+files:
+  - out/**/*
+  - package.json
+asar: true
+win:
+  icon: resources/icon.ico
+  target: nsis
+  artifactName: LogCat-Studio-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
