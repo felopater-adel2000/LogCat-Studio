@@ -21,12 +21,15 @@ try {
   await page.getByLabel('Copy URL', { exact: true }).click();
   await page.getByLabel('Copied', { exact: true }).waitFor();
   assert.equal(await app.evaluate(({ clipboard }) => clipboard.readText()), 'https://api.northstar.dev/v1/orders');
+  await page.getByRole('tab', { name: 'Response Header' }).click();
   await page.getByLabel('Copy headers', { exact: true }).click();
-  await page.waitForFunction(() => document.querySelector('summary button[aria-label="Copied"]'));
+  await page.getByRole('tabpanel').getByLabel('Copied', { exact: true }).waitFor();
   assert.match(await app.evaluate(({ clipboard }) => clipboard.readText()), /Content-Type: application\/json/);
-  await page.getByRole('tab', { name: /Request/ }).click();
+  await page.getByRole('tab', { name: 'Request Header' }).click();
+  await page.getByRole('tabpanel').getByText('Authorization', { exact: true }).waitFor();
+  await page.getByRole('tab', { name: 'Request Body' }).click();
   await page.getByText('prod_42', { exact: false }).waitFor();
-  await page.getByRole('tab', { name: /Response/ }).click();
+  await page.getByRole('tab', { name: 'Response Body' }).click();
   await page.getByRole('button', { name: 'Raw', exact: true }).click();
   await page.getByRole('button', { name: 'Pretty', exact: true }).click();
   await page.getByLabel('Search requests').fill('');

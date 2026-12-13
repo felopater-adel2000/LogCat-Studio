@@ -21,7 +21,7 @@ Windows x64 builds are in `dist/`. Run `dist/win-unpacked/LogCat Studio.exe` dir
 - Stateful OkHttp-style and Ktor-default parsers, multiline bodies, duplicate headers, transport failures and omitted-body markers.
 - Colored methods, status codes, logged timing, full captured URLs and source metadata.
 - URL/method/status search, multiple-method filtering, status families and any exact HTTP status from 100–599.
-- Request/response tabs, collapsible sections, raw/pretty JSON and URL/header/body copying.
+- Inspect **Request Header**, **Request Body**, **Response Header**, and **Response Body** in one row of tabs. Use the left and right arrow keys to switch between focused tabs. Body tabs support Pretty and Raw views.
 - Drag the divider left to widen Request Details or right to widen the request list. Double-click to restore the default split. With the divider focused, use the arrow keys, Home or End.
 - Pretty formatting preserves numeric token precision, duplicate JSON keys and original string escapes.
 - Explicit unknown, omitted, truncated, incomplete and ambiguous states.
